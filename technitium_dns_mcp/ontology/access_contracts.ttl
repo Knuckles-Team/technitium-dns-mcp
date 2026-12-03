@@ -1,9 +1,10 @@
 @prefix ac: <https://knuckles-team.github.io/ontology/access#> .
 @prefix : <https://knuckles-team.github.io/ontology/connector/technitium-dns#> .
+@prefix infra: <https://knuckles-team.github.io/ontology/infrastructure#> .
 @prefix td: <https://knuckles-team.github.io/ontology/connector/technitium-dns-access#> .
 
 td:recordAccess a ac:AccessContract ;
-    ac:classIri :DnsRecord ;
+    ac:classIri infra:DnsRecord ;
     ac:sourceId "technitium-dns-mcp" ;
     ac:entity "record" ;
     ac:keyField "name" ;
@@ -14,5 +15,5 @@ td:recordAccess a ac:AccessContract ;
     ac:pagination "none" .
 
 td:name a ac:PropertyBinding ; ac:contract td:recordAccess ; ac:property :name ; ac:field "name" .
-td:recordType a ac:PropertyBinding ; ac:contract td:recordAccess ; ac:property :recordType ; ac:field "type" .
+td:recordType a ac:PropertyBinding ; ac:contract td:recordAccess ; ac:property infra:recordType ; ac:field "type" .
 td:address a ac:PropertyBinding ; ac:contract td:recordAccess ; ac:property :address ; ac:field "rData.ipAddress" .
