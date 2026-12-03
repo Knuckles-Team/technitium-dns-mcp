@@ -20,6 +20,8 @@ def _field(row, path):
         row = row[part]
     return row
 
+CORE_NAMESPACE = "https://knuckles-team.github.io/ontology/infrastructure#"
+
 
 @pytest.mark.spec("CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R002")
 def test_competency_contracts_certified(monkeypatch):
@@ -53,4 +55,6 @@ def test_competency_contracts_certified(monkeypatch):
         assert _field(rows[0], field)
     ontology = (ROOT / "technitium_dns_mcp/ontology/technitium.ttl").read_text()
     for prop, _ in contract.predicates:
+        if prop.startswith(CORE_NAMESPACE):
+            continue  # a core term the pack references, not one it restates
         assert f":{prop.rsplit('#', 1)[-1]} a owl:DatatypeProperty" in ontology
