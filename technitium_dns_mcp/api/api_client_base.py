@@ -7,6 +7,8 @@ import requests
 from scion_sdk.tls.profile import ResolvedTLSProfile
 from scion_sdk.tls.resolve import resolve_tls_profile
 
+REQUEST_TIMEOUT_SECONDS = 30
+
 
 def destructive[F: Callable[..., Any]](method: F) -> F:
     """Mark an operation destructive: the served tool takes ``confirm`` and asks first."""
@@ -70,6 +72,7 @@ class ApiClientBase:
                 params=params,
                 data=data,
                 files=files,
+                timeout=REQUEST_TIMEOUT_SECONDS,
             )
         except Exception as error:
             error_type = type(error)
@@ -139,7 +142,11 @@ class ApiClientBase:
                 data = {**(data or {}), "token": self.token}
         try:
             response = self._session.request(
-                method=method, url=url, params=params, data=data
+                method=method,
+                url=url,
+                params=params,
+                data=data,
+                timeout=REQUEST_TIMEOUT_SECONDS,
             )
         except Exception as error:
             error_type = type(error)
