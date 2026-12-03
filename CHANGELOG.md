@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.4.1] - 2026-12-03
+
+### Changed
+- Require scion-sdk 0.14.1. The server starts under the SDK's served-security profile and its owner-approval check.
+
 ## [2.4.0] - 2026-11-06
 
 ### Added
