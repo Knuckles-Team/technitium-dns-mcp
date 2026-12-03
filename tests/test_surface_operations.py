@@ -178,3 +178,10 @@ def test_no_served_tool_routes_an_action():
 def test_destructive_operations_take_confirm(name):
     tool = _served()[f"technitium_dns_{name}"]
     assert "confirm" in tool.parameters["properties"]
+
+
+def test_every_upstream_call_is_bounded_by_a_timeout(client):
+    from technitium_dns_mcp.api.api_client_base import REQUEST_TIMEOUT_SECONDS
+
+    client.create_user(user="u", password="pw", display_name="U")
+    assert last(client)["timeout"] == REQUEST_TIMEOUT_SECONDS
