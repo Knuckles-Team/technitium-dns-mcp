@@ -9,6 +9,7 @@ The `technitium-dns-mcp` server serves its packaged skills, prompts and ontology
 ## Delivery mapping
 
 Component: technitium-dns-mcp connector
+Part: conn.infra.technitium-dns-mcp — technitium-dns-mcp
 
 Code: ../../technitium_dns_mcp/__init__.py
 
