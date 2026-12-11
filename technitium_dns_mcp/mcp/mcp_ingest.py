@@ -46,7 +46,7 @@ def register_ingest_tools(mcp: FastMCP):
 
         try:
             opts = json.loads(params_json) if params_json else {}
-        except Exception:  # noqa: BLE001
+        except Exception:
             return {"error": "Operation failed"}
 
         node = opts.get("node")
@@ -80,7 +80,7 @@ def register_ingest_tools(mcp: FastMCP):
                     record_results[name] = await ingest_records(recs, name, node=node)
                 except IngestError:
                     raise
-                except Exception as e:  # noqa: BLE001 — isolate source API failures
+                except Exception as e:  # isolate source API failures
                     if ctx:
                         await ctx.info(
                             f"Skipped records for a zone: {type(e).__name__}"

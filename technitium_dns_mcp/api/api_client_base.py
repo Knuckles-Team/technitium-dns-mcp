@@ -12,7 +12,7 @@ REQUEST_TIMEOUT_SECONDS = 30
 
 def destructive[F: Callable[..., Any]](method: F) -> F:
     """Mark an operation destructive: the served tool takes ``confirm`` and asks first."""
-    method.__http_method__ = "DELETE"  # type: ignore[attr-defined]
+    method.__http_method__ = "DELETE"
     return method
 
 
