@@ -3,6 +3,8 @@
 import json
 from importlib import resources
 
+import pytest
+
 
 def _prompts():
     root = resources.files("technitium_dns_mcp") / "prompts"
@@ -13,6 +15,7 @@ def _prompts():
     }
 
 
+@pytest.mark.spec("CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R003")
 def test_prompts_name_typed_tools_only():
     prompts = _prompts()
     assert prompts
