@@ -42,7 +42,11 @@ def register_ingest_tools(mcp: FastMCP):
 
         from scion_sdk.ingest import IngestError
 
-        from technitium_dns_mcp.kg_ingest import ingest_records, ingest_zones
+        from technitium_dns_mcp.kg_ingest import (
+            ingest_record_links,
+            ingest_records,
+            ingest_zones,
+        )
 
         try:
             opts = json.loads(params_json) if params_json else {}
@@ -60,6 +64,7 @@ def register_ingest_tools(mcp: FastMCP):
         zone_result = await ingest_zones(zones_resp, node=node)
 
         record_results: dict[str, Any] = {}
+        link_results: dict[str, Any] = {}
         if include_records:
             data = (
                 zones_resp.get("response", zones_resp)
@@ -78,6 +83,7 @@ def register_ingest_tools(mcp: FastMCP):
                         domain=name, zone=name, list_zone=True, node=node
                     )
                     record_results[name] = await ingest_records(recs, name, node=node)
+                    link_results[name] = await ingest_record_links(recs, name)
                 except IngestError:
                     raise
                 except Exception as e:  # isolate source API failures
@@ -86,4 +92,8 @@ def register_ingest_tools(mcp: FastMCP):
                             f"Skipped records for a zone: {type(e).__name__}"
                         )
 
-        return {"zones": zone_result, "records": record_results}
+        return {
+            "zones": zone_result,
+            "records": record_results,
+            "link_keys": link_results,
+        }

@@ -58,3 +58,28 @@ The fleet operator and the engine rely on this behaviour of `technitium-dns-mcp`
 | Label | Rows | Design section | Test ID | Evidence |
 |---|---|---|---|---|
 | FR-001 | `CONN-TECHNITIUM-DNS-MCP-R001` | plan.md Production caller chain | T-001 | tests/test_ingest_sources.py::test_declares_ingestible_sources |
+
+## Cross-connector use cases
+
+The Technitium DNS record class joins with the classes other fleet connectors serve through the shared hostname key of the network-edge link. Each competency question joins it with the classes of at least two other fleet connectors.
+
+### CQ-1 Which authoritative DNS records of Technitium name a host that caddy-mcp routes and cloudflare-mcp publishes?
+
+- Join keys: hostname:{fqdn} from the record name qualified by its zone, lower-case, trailing dot removed, wildcard label kept (contract network-edge-link); the caddy-mcp route host matcher and the cloudflare-mcp record name carry the same key
+- OWL: DnsRecord hasLinkKey LinkKey; Route hasLinkKey LinkKey; CloudflareOperation hasLinkKey LinkKey; the symmetric derived property sameHostname joins every record that shares the key node
+- SHACL: every record whose name is a usable host carries one hasLinkKey whose key starts with hostname:
+- UQL: SELECT ?d ?r WHERE { ?d a :DnsRecord ; core:sameHostname ?r . ?r a :Route }
+
+### CQ-2 Which local DNS records are shadowed by an adguard-home-agent rewrite or published through a tunnel of tunnel-manager?
+
+- Join keys: hostname:{fqdn} from the record name, the rewrite domain of adguard-home-agent and the tunnel public hostname of tunnel-manager
+- OWL: DnsRecord hasLinkKey LinkKey; AdGuardRewrite hasLinkKey LinkKey; HostGroup hasLinkKey LinkKey; sameHostname is derived over the shared key node
+- SHACL: two records with the same key node name the same lower-case fully qualified host
+- UQL: SELECT ?d ?a ?t WHERE { ?d a :DnsRecord ; core:sameHostname ?a, ?t . ?a a :AdGuardRewrite . ?t a :HostGroup }
+
+### CQ-3 Which upstream backends named in caddy-mcp have a DNS record in a Technitium zone, and does cloudflare-mcp publish the same name?
+
+- Join keys: hostname:{fqdn} from the record name and from the dial host of a caddy-mcp upstream
+- OWL: DnsRecord hasLinkKey LinkKey; Upstream hasLinkKey LinkKey; CloudflareOperation hasLinkKey LinkKey; sameHostname is derived over the shared key node
+- SHACL: a record name that is no host name is refused for that edge and counted, never failing the ingestion
+- UQL: SELECT ?d ?u ?c WHERE { ?d a :DnsRecord ; core:sameHostname ?u, ?c . ?u a :Upstream . ?c a :CloudflareOperation }

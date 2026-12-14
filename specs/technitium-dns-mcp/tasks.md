@@ -6,4 +6,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 
 - [x] T001 [US1] CONN-TECHNITIUM-DNS-MCP-R001 Declare the `zones` source.
 - [ ] T002 [US1] CONN-TECHNITIUM-DNS-MCP-R002 Adopt scion-sdk 0.10.0 import paths. Size: S, 1 PR, 30 minutes.
-- [x] T003 [US1] CONN-TECHNITIUM-DNS-MCP-R003 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
+- [x] T003 [US1] CONN-TECHNITIUM-DNS-MCP-R003 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
+- [ ] T004 [US1] CONN-TECHNITIUM-DNS-MCP-R004 Emit the peer edge of the network-edge link for DNS records and bind the tests.
