@@ -22,9 +22,24 @@ RESPONSE = {
     "status": "ok",
     "response": {
         "records": [
-            {"name": "WWW.Example.test", "type": "A", "ttl": 60, "rData": {"ipAddress": "192.0.2.1"}},
-            {"name": "api", "type": "CNAME", "ttl": 60, "rData": {"cname": "www.example.test"}},
-            {"name": "@", "type": "MX", "ttl": 60, "rData": {"exchange": "mail.example.test"}},
+            {
+                "name": "WWW.Example.test",
+                "type": "A",
+                "ttl": 60,
+                "rData": {"ipAddress": "192.0.2.1"},
+            },
+            {
+                "name": "api",
+                "type": "CNAME",
+                "ttl": 60,
+                "rData": {"cname": "www.example.test"},
+            },
+            {
+                "name": "@",
+                "type": "MX",
+                "ttl": 60,
+                "rData": {"exchange": "mail.example.test"},
+            },
             {"name": "bad name", "type": "TXT", "ttl": 60, "rData": {"text": "v=spf1"}},
         ]
     },
@@ -59,7 +74,11 @@ def test_a_record_name_is_qualified_by_its_zone() -> None:
 def test_records_mint_the_shared_hostname_keys_through_the_contract() -> None:
     contract = get_contract(CONTRACT)
     assert normalize_key(contract, "WWW.Example.test.") == "hostname:www.example.test"
-    pairs = [("r1", "WWW.Example.test."), ("r2", "*.example.test"), ("r3", "www.example.test")]
+    pairs = [
+        ("r1", "WWW.Example.test."),
+        ("r2", "*.example.test"),
+        ("r3", "www.example.test"),
+    ]
     keys, edges, refused = link_records(pairs)
     assert refused == 0
     assert {k["id"]: (k["contract"], k["key"]) for k in keys} == {
@@ -97,5 +116,30 @@ def test_an_unusable_name_is_refused_for_that_edge_not_the_ingestion() -> None:
     assert [e.id for e in replay.change_sets[0].entities] == [
         e.id for e in change_set.entities
     ]
-    empty = asyncio.run(ingest_record_links({"response": {"records": []}}, ZONE, ingest=_Ingest()))
+    empty = asyncio.run(
+        ingest_record_links({"response": {"records": []}}, ZONE, ingest=_Ingest())
+    )
     assert empty == {"nodes": 0, "edges": 0, "link_refusals": 0}
+
+
+@pytest.mark.spec("CONN-TECHNITIUM-DNS-MCP-R004")
+def test_the_served_declaration_reads_back() -> None:
+    """``connector://resources`` serves the declaration and it parses again."""
+    import json
+
+    from fastmcp import Client
+    from scion_sdk.connector import build_server
+    from scion_sdk.manifest.sources import IngestSourceDeclaration
+
+    async def read() -> str:
+        server = build_server(
+            "technitium_dns_mcp",
+            command_args=["--transport", "stdio", "--auth-type", "none"],
+        )[1]
+        async with Client(server) as client:
+            return (await client.read_resource("connector://resources"))[0].text
+
+    declaration = IngestSourceDeclaration.model_validate(
+        json.loads(asyncio.run(read()))
+    )
+    assert declaration.source("zones") is not None

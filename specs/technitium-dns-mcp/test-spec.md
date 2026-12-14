@@ -22,8 +22,8 @@ Run `uv run pytest tests` and `pre-commit run --all-files` from the repository r
 
 ## Row test entries
 
-- `CONN-TECHNITIUM-DNS-MCP-R003`: `tests/test_scion_0_17.py::test_the_scion_sdk_0_17_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.17.0, reads uv.lock for a resolved scion-sdk of 0.17 or newer, and imports the SDK RefusalError the served refusals ride on.
-- `CONN-TECHNITIUM-DNS-MCP-R004`: `tests/test_link_emission.py::test_records_mint_the_shared_hostname_keys_through_the_contract` — builds keys and edges for recorded names and asserts the node ids and `hasLinkKey` relationships match the contract's normalization; `::test_an_unusable_name_is_refused_for_that_edge_not_the_ingestion` asserts the per-edge refusal, the record ids and replay stability; `::test_a_record_name_is_qualified_by_its_zone` asserts the qualification.
+- `CONN-TECHNITIUM-DNS-MCP-R003`: `tests/test_scion_0_17.py::test_the_scion_sdk_0_17_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.17.1,<0.18, reads uv.lock for a resolved scion-sdk of 0.17 or newer, and imports the SDK RefusalError the served refusals ride on.
+- `CONN-TECHNITIUM-DNS-MCP-R004`: `tests/test_link_emission.py::test_records_mint_the_shared_hostname_keys_through_the_contract` — builds keys and edges for recorded names and asserts the node ids and `hasLinkKey` relationships match the contract's normalization; `::test_an_unusable_name_is_refused_for_that_edge_not_the_ingestion` asserts the per-edge refusal, the record ids and replay stability; `::test_a_record_name_is_qualified_by_its_zone` asserts the qualification; `::test_the_served_declaration_reads_back_with_its_edge` reads the served `connector://resources` declaration end to end and asserts the edge survives the round trip.
 
 ## Failure modes
 
