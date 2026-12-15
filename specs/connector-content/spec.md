@@ -63,3 +63,28 @@ The fleet operator and the engine rely on this behaviour of `technitium-dns-mcp`
 | FR-001 | `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-002 | tests/test_access_contracts.py::test_competency_contracts_certified |
 | FR-003 | `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R004` | plan.md Production caller chain | T-004 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+
+## Cross-connector use cases
+
+The technitium-dns-mcp connector's served record classes join with the classes other fleet connectors serve through the identities below. Each competency question joins a class this connector serves with a declared core class the fleet's queries read.
+
+### CQ-1 Which served dns zone records reference a person through the managedBy link?
+
+- Join keys: the served dns zone identity and the person it references through managedBy.
+- OWL: infra:DnsZone :managedBy core:Person.
+- SHACL: every served dns zone that follows managedBy resolves to a declared core:Person.
+- UQL: SELECT ?d ?c WHERE { ?d a infra:DnsZone ; technitium:managedBy ?c . ?c a core:Person }.
+
+### CQ-2 Which served dnssec key records do the fleet's resource queries cover?
+
+- Join keys: the served dnssec key identity to the resource catalog it rolls up onto.
+- OWL: :DnssecKey rdfs:subClassOf core:Resource.
+- SHACL: every served dnssec key resolves to its declared core:Resource parent.
+- UQL: SELECT ?x WHERE { ?x a technitium:DnssecKey }.
+
+### CQ-3 Which served dns server node records do the fleet's server queries cover?
+
+- Join keys: the served dns server node identity to the server catalog it rolls up onto.
+- OWL: :DnsServerNode rdfs:subClassOf core:Server.
+- SHACL: every served dns server node resolves to its declared core:Server parent.
+- UQL: SELECT ?x WHERE { ?x a technitium:DnsServerNode }.
