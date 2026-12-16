@@ -1,0 +1,32 @@
+{
+  "topic": "technitium-dns-mcp — the connector serves its packaged content",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "Technitium DNS Server MCP Server and Agent for Agentic AI!"
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "technitium-dns-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "FastMCP Protocol Integration: Dynamically registers stdio and streamable-http endpoints for large-scale AI tool discovery."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "This MCP server supports dynamic toolset selection and visibility filtering at runtime."
+    },
+    {
+      "beat": "connect",
+      "source": "README.md",
+      "text": "Scion SDK core dependency (medulla[full])."
+    }
+  ]
+}

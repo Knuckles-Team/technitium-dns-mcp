@@ -88,3 +88,5 @@ The technitium-dns-mcp connector's served record classes join with the classes o
 - OWL: :DnsServerNode rdfs:subClassOf core:Server.
 - SHACL: every served dns server node resolves to its declared core:Server parent.
 - UQL: SELECT ?x WHERE { ?x a technitium:DnsServerNode }.
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R008; it resolves against pipelines' main when its hosting PR merges).
