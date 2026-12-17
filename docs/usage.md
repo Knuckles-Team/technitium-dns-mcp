@@ -21,6 +21,10 @@ Example agent prompts that map onto these tools:
 - *"Add an A record `app.example.invalid → 192.0.2.10`"* → `zones`
 - *"Show me the dashboard statistics for the last day"* → `dashboard`
 
+### Credential-bearing user operations
+
+Login, token creation, session information and two-factor initialization return sanitized results in every MCP tool mode. Credential fields (tokens, passwords, two-factor secrets, QR images, provisioning URIs and recovery codes) are omitted, including inside nested response objects. Session identifiers and other management metadata remain available. Use the Technitium DNS console for workflows that need token values or authenticator enrollment. These operations do not replace the connector's configured authentication token. Request failures expose only their exception category and operation, without raw URLs, bodies or chained transport exceptions.
+
 ## As a Python API
 
 `Api` is a granular `requests`-based facade composed from the User, Dashboard, and
