@@ -233,6 +233,10 @@ None. The constitution check passed.
 
 - `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R001`: `technitium-dns-mcp` in `pyproject.toml` runs `scion_sdk.cli:serve`, which builds the server from the `scion_sdk.connector` entry point `technitium_dns_mcp:connector` (`technitium_dns_mcp/__init__.py:8`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
 - `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R002`: arbora `fleet.call` reaches the existing read tool of `technitium_dns_mcp/mcp_server.py`, whose result is validated against the `ac:AccessContract` rows declared in `technitium_dns_mcp/ontology/access_contracts.ttl`.
+- `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `technitium_dns_mcp/prompts/technitium-dns-mcp-dns-administrator.json` served by the SDK from the package.
+- `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `technitium_dns_mcp/prompts/technitium-dns-mcp-network-operator.json` served by the SDK from the package.
+- `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `technitium_dns_mcp/prompts/technitium-dns-mcp-operator.json` served by the SDK from the package.
+- `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `technitium_dns_mcp/prompts/technitium-dns-mcp-platform-administrator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

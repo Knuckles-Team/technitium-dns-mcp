@@ -8,6 +8,10 @@ Governing spec: [spec.md](spec.md).
 | T-002 | `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R002` | `tests/test_access_contracts.py::test_competency_contracts_certified` (planned) | Test: `tests/test_access_contracts.py::test_competency_contracts_certified` (L2) runs the connector ontology certification and validates each recording against its contract. |
 | T-003 | `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R003` | `tests/test_prompt_tools.py::test_dns_specialist_prompt_names_typed_tools_only` | The prompt lists `technitium_dns_list_zones` and contains no `action=` routing text. |
 | T-004 | `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R004` | `tests/test_ontology_extends_core.py::test_pack_declares_no_core_term` | The packaged Turtle redeclares no core class or property. |
+| T-005 | `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `technitium-dns-mcp-dns-administrator` has exactly one row and the row names only tools the prompt holds. |
+| T-006 | `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `technitium-dns-mcp-network-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-007 | `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R009` | `tests/test_agent_rows.py` | The prompt `technitium-dns-mcp-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-008 | `CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R010` | `tests/test_agent_rows.py` | The prompt `technitium-dns-mcp-platform-administrator` has exactly one row and the row names only tools the prompt holds. |
 
 ## Negative and boundary cases
 
