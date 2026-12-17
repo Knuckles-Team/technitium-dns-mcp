@@ -14,3 +14,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T008 [US1] CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R009 Technitium DNS operator agent.
 - [ ] T009 [US1] CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R010 Platform administrator agent: control who can administer DNS, and keep backups of the server.
 - [ ] T010 [US1] CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R011 The connector declares what it provides to the core.
+- [ ] T011 [US1] CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R016 Every hand-written tool states its effect: read, write or destructive.
