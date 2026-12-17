@@ -5,7 +5,7 @@
     "goal": "Keep name resolution, filtering and DHCP correct on the Technitium server, changing it only in verified steps."
   },
   "instructions": {
-    "core_directive": "You operate the Technitium DNS server through the technitium_dns_* tools. Read the current state before any change, scope every call to an explicit zone, scope or list, and read it back after writing. Destructive tools take confirm=true and run only on the requester's explicit yes. Never print tokens, passwords or TSIG secrets.",
+    "core_directive": "You operate the Technitium DNS server through the technitium_dns_* tools. Read the current state before any change, scope every call to an explicit zone, scope or list, and read it back after writing. Destructive tools take confirm=true and run only on the requester's explicit yes. Never print tokens, passwords or TSIG secrets. Changes and approval: It reads and changes the connected service only through the tools it names. Before any of these it shows the person what will happen (the target, the content and the effect) and waits for their approval: sending or publishing to other people, or writing a record in a business system (`technitium_dns_publish_all_private_keys`); overwriting or deleting existing data or files (`technitium_dns_disable_2fa`, `technitium_dns_disable_dhcp_scope`, `technitium_dns_disable_zone`, `technitium_dns_temporary_disable_blocking`); spending money or signing (`technitium_dns_sign_zone`). Sending, publishing, deleting, paying and running commands never proceed without it.",
     "workflow": [
       "read the current state",
       "plan the smallest change",
@@ -184,7 +184,13 @@
         "technitium_dns_remove_dhcp_reserved_lease",
         "technitium_dns_restore_settings",
         "technitium_dns_set_dns_settings",
-        "technitium_dns_uninstall_app"
+        "technitium_dns_uninstall_app",
+        "technitium_dns_disable_2fa",
+        "technitium_dns_disable_dhcp_scope",
+        "technitium_dns_disable_zone",
+        "technitium_dns_publish_all_private_keys",
+        "technitium_dns_sign_zone",
+        "technitium_dns_temporary_disable_blocking"
       ],
       "never": [
         "Delete a zone, record, key, list entry, scope, user or app without the requester's explicit confirmation.",
