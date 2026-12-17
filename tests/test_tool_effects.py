@@ -1,4 +1,4 @@
-"""Every hand-written tool states its effect (CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R011)."""
+"""Every hand-written tool states its effect (CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R016)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 import pytest
 from scion_sdk.mcp.declared_effects import declared_effects
 
-pytestmark = pytest.mark.spec("CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R011")
+pytestmark = pytest.mark.spec("CONN-TECHNITIUM-DNS-MCP-CONNECTOR-CONTENT-R016")
 
 PACKAGE = "technitium_dns_mcp"
 
