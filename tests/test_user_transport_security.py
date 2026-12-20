@@ -75,7 +75,13 @@ async def test_call_tool_never_exposes_transport_secrets(
 ):
     server = served_tool
     name = f"technitium_dns_{action}"
-    arguments = params
+    tools = {tool.name: tool for tool in await server.list_tools()}
+    arguments = dict(params)
+    if tools[name].annotations is not None and tools[name].annotations.destructive_hint:
+        # The action is a declared write: the served confirmation gate
+        # requires the per-call confirm argument. The leak assertions
+        # below are unchanged.
+        arguments["confirm"] = True
     async with Client(server) as mcp_client:
         result = await mcp_client.call_tool(name, arguments, raise_on_error=False)
     assert result.is_error

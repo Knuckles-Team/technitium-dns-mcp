@@ -167,9 +167,16 @@ async def test_registered_surfaces_sanitize(
         response.json.side_effect = ValueError("fake-secret-parser")
         expected = {"status": "ok"}
     assert "technitium_dns_user" not in tools
+    arguments = dict(params)
+    tool = tools[f"technitium_dns_{action}"]
+    if tool.annotations is not None and tool.annotations.destructive_hint:
+        # The action is a declared write: the served confirmation gate
+        # requires the per-call confirm argument. The leak assertions
+        # below are unchanged.
+        arguments["confirm"] = True
     async with Client(server) as mcp_client:
         result = await mcp_client.call_tool(
-            f"technitium_dns_{action}", params, raise_on_error=False
+            f"technitium_dns_{action}", arguments, raise_on_error=False
         )
     served = result.structured_content
     if served is not None and set(served) == {"result"}:
